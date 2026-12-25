@@ -1050,10 +1050,10 @@ function ensureMapLayers() {
       paint: {
         "circle-color": ["get", "color"],
         "circle-radius": [
-          "case",
-          ["boolean", ["feature-state", "selected"], false],
-          10.5,
-          ["interpolate", ["linear"], ["zoom"], 10, 4.8, 13, 6.4, 16, 8.0]
+          "interpolate", ["linear"], ["zoom"],
+          10, ["case", ["boolean", ["feature-state", "selected"], false], 10.5, 4.8],
+          13, ["case", ["boolean", ["feature-state", "selected"], false], 10.5, 6.4],
+          16, ["case", ["boolean", ["feature-state", "selected"], false], 10.5, 8.0]
         ],
         "circle-stroke-color": [
           "case",
