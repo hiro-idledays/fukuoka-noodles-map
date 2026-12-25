@@ -1043,17 +1043,21 @@ function buildPopupHtml(item) {
 }
 
 function ensureMapLayers() {
-  if (!map || !map.isStyleLoaded()) return;
+  if (!map || !mapReady) return;
   const data = buildGeoJson(currentFiltered);
 
   if (!map.getSource(SOURCE_ID)) {
-    map.addSource(SOURCE_ID, {
-      type: "geojson",
-      data,
-      cluster: true,
-      clusterMaxZoom: 14,
-      clusterRadius: 44
-    });
+    try {
+      map.addSource(SOURCE_ID, {
+        type: "geojson",
+        data,
+        cluster: true,
+        clusterMaxZoom: 14,
+        clusterRadius: 44
+      });
+    } catch (e) {
+      return;
+    }
   } else {
     map.getSource(SOURCE_ID).setData(data);
   }
@@ -1087,21 +1091,23 @@ function ensureMapLayers() {
   }
 
   if (!map.getLayer("cluster-count")) {
-    map.addLayer({
-      id: "cluster-count",
-      type: "symbol",
-      source: SOURCE_ID,
-      filter: ["has", "point_count"],
-      layout: {
-        "text-field": "{point_count_abbreviated}",
-        "text-font": ["Noto Sans Bold"],
-        "text-size": 12.5,
-        "text-allow-overlap": true
-      },
-      paint: {
-        "text-color": "#ffffff"
-      }
-    });
+    try {
+      map.addLayer({
+        id: "cluster-count",
+        type: "symbol",
+        source: SOURCE_ID,
+        filter: ["has", "point_count"],
+        layout: {
+          "text-field": ["get", "point_count_abbreviated"],
+          "text-font": ["Noto Sans Bold"],
+          "text-size": 12.5,
+          "text-allow-overlap": true
+        },
+        paint: {
+          "text-color": "#ffffff"
+        }
+      });
+    } catch (e) {}
   }
 
   if (!map.getLayer("shop-points")) {
@@ -1282,6 +1288,11 @@ if (hasMapLibre) {
     if (selectedItemId && itemById[selectedItemId]) {
       openPopupForItem(itemById[selectedItemId]);
     }
+  });
+  map.on("load", () => {
+    mapReady = true;
+    ensureMapLayers();
+    map.resize();
   });
 
   bindMapEvents();
@@ -1471,7 +1482,7 @@ function updateMapMarkers(filtered, skipFitBounds = false) {
   document.getElementById("pinCount").textContent = pts.length;
   if (!hasMapLibre || !map) return;
 
-  if (mapReady && map.isStyleLoaded()) {
+  if (mapReady) {
     ensureMapLayers();
   }
   if (skipFitBounds) return;
@@ -1783,7 +1794,7 @@ document.getElementById("btnLocate").addEventListener("click", () => {
   navigator.geolocation.getCurrentPosition(
     pos => {
       userLocLngLat = [pos.coords.longitude, pos.coords.latitude];
-      if (mapReady && map.isStyleLoaded()) {
+      if (mapReady) {
         ensureMapLayers();
       }
       map.flyTo({ center: userLocLngLat, zoom: 14.5, essential: true });
