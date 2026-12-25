@@ -605,6 +605,28 @@
     text-align: center;
   }
 
+  .notice-banner {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #fff6e0;
+    border: 1px solid #e6c675;
+    border-left: 5px solid #c67d18;
+    color: #5c3a00;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+    box-shadow: 0 1px 4px rgba(198, 125, 24, 0.12);
+  }
+  .notice-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
   @media (max-width: 640px) {
     header { position: static; }
     #map { height: 340px; }
@@ -631,6 +653,10 @@
 </header>
 
 <main>
+  <div class="notice-banner" role="note">
+    <span class="notice-icon" aria-hidden="true">⚠️</span>
+    <span>営業時間・定休日・価格・臨時休業等は変更されるため、<strong>訪問前に必ず公式情報をご確認ください</strong>。</span>
+  </div>
   <section class="panel">
     <div class="search-row">
       <input type="text" id="searchInput" class="search-input" placeholder="店名・エリア・系統・メニュー・特徴で検索（例：泡系、ごぼう天、十割、裏打会、博多駅）">
@@ -699,7 +725,6 @@
           <span class="legend-item"><span class="dot" style="background:#c67d18;"></span>うどん</span>
           <span class="legend-item"><span class="dot" style="background:#2e6f5e;"></span>そば</span>
         </span>
-        <span>※ 営業時間・価格等は変更されるため訪問前に公式情報をご確認ください。</span>
       </div>
       <span>地図データ：国土地理院タイル</span>
     </div>
