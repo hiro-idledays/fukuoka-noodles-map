@@ -46,6 +46,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    padding-bottom: 48px;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
     background: var(--bg);
     color: var(--text);
@@ -590,7 +591,7 @@
   }
   .toast {
     position: fixed;
-    bottom: 20px;
+    bottom: 58px;
     left: 50%;
     transform: translateX(-50%);
     background: #241e1b;
@@ -606,28 +607,34 @@
   }
 
   .notice-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
     display: flex;
     align-items: center;
-    gap: 9px;
+    justify-content: center;
+    gap: 8px;
     background: #fff6e0;
-    border: 1px solid #e6c675;
-    border-left: 5px solid #c67d18;
+    border-top: 2px solid #c67d18;
     color: #5c3a00;
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 12px;
-    font-size: 0.85rem;
+    padding: 8px 14px;
+    font-size: 0.82rem;
     font-weight: 600;
-    line-height: 1.45;
-    box-shadow: 0 1px 4px rgba(198, 125, 24, 0.12);
+    line-height: 1.35;
+    text-align: center;
+    box-shadow: 0 -2px 10px rgba(36, 30, 27, 0.10);
   }
   .notice-icon {
     flex-shrink: 0;
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1;
   }
 
   @media (max-width: 640px) {
+    body { padding-bottom: 58px; }
+    .notice-banner { font-size: 0.74rem; padding: 7px 10px; }
     header { position: static; }
     #map { height: 340px; }
     body.view-map #map { height: 70vh; min-height: 360px; }
@@ -653,10 +660,6 @@
 </header>
 
 <main>
-  <div class="notice-banner" role="note">
-    <span class="notice-icon" aria-hidden="true">⚠️</span>
-    <span>営業時間・定休日・価格・臨時休業等は変更されるため、<strong>訪問前に必ず公式情報をご確認ください</strong>。</span>
-  </div>
   <section class="panel">
     <div class="search-row">
       <input type="text" id="searchInput" class="search-input" placeholder="店名・エリア・系統・メニュー・特徴で検索（例：泡系、ごぼう天、十割、裏打会、博多駅）">
@@ -767,6 +770,11 @@
       <button class="btn-primary" id="btnSaveCustom">追加する</button>
     </div>
   </div>
+</div>
+
+<div class="notice-banner" role="note">
+  <span class="notice-icon" aria-hidden="true">⚠️</span>
+  <span>営業時間・定休日・価格・臨時休業等は変更されるため、<strong>訪問前に必ず公式情報をご確認ください</strong>。</span>
 </div>
 
 <div class="toast" id="toast"></div>
