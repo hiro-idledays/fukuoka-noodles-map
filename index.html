@@ -65,8 +65,9 @@
     box-shadow: 0 2px 12px rgba(0,0,0,0.18);
   }
   .header-inner {
-    max-width: 1240px;
+    max-width: 100%;
     margin: 0 auto;
+    padding: 0 4px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -122,9 +123,9 @@
   .btn-ghost:hover { background: rgba(255,255,255,0.22); }
 
   main {
-    max-width: 1240px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 14px 16px 36px;
+    padding: 14px 20px 36px;
   }
 
   .panel {
@@ -356,8 +357,8 @@
     z-index: 1;
   }
   body.view-map #map {
-    height: 70vh;
-    min-height: 430px;
+    height: calc(100vh - 190px);
+    min-height: 440px;
   }
   body.view-list .map-panel { display: none; }
   body.view-map .grid { display: none; }
@@ -438,8 +439,8 @@
   @media (min-width: 980px) {
     body.view-both .content-layout {
       display: grid;
-      grid-template-columns: minmax(410px, 47%) 1fr;
-      gap: 14px;
+      grid-template-columns: minmax(440px, 52%) 1fr;
+      gap: 16px;
       align-items: start;
     }
     body.view-both .map-panel {
@@ -448,9 +449,8 @@
       margin-bottom: 0;
     }
     body.view-both #map {
-      height: calc(100vh - 196px);
+      height: calc(100vh - 180px);
       min-height: 440px;
-      max-height: 760px;
     }
     body.view-both .grid {
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
