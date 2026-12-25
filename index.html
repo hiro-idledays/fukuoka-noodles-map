@@ -829,7 +829,6 @@
       <div class="map-style-bar" role="group" aria-label="地図スタイル切替">
         <button type="button" class="style-btn active" data-style="bright">淡色</button>
         <button type="button" class="style-btn" data-style="positron">シンプル</button>
-        <button type="button" class="style-btn" data-style="gsi">地理院</button>
       </div>
       <div id="map"></div>
       <div class="map-footer">
@@ -841,7 +840,7 @@
             <span class="legend-item"><span class="dot" style="background:#2e6f5e;"></span>そば</span>
           </span>
         </div>
-        <span id="mapAttrNote">地図データ：OpenFreeMap / OpenStreetMap / 国土地理院</span>
+        <span id="mapAttrNote">地図データ：OpenFreeMap / OpenStreetMap</span>
       </div>
     </section>
 
@@ -941,23 +940,7 @@ const USER_LOC_SOURCE_ID = "user-loc";
 
 const MAP_STYLES = {
   bright: "https://tiles.openfreemap.org/styles/bright",
-  positron: "https://tiles.openfreemap.org/styles/positron",
-  gsi: {
-    version: 8,
-    glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-    sources: {
-      gsi_pale: {
-        type: "raster",
-        tiles: ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"],
-        tileSize: 256,
-        maxzoom: 18,
-        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'
-      }
-    },
-    layers: [
-      { id: "gsi-pale-layer", type: "raster", source: "gsi_pale" }
-    ]
-  }
+  positron: "https://tiles.openfreemap.org/styles/positron"
 };
 
 function localizeStyleToJapanese() {
@@ -1281,18 +1264,24 @@ if (hasMapLibre) {
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
-  map.on("style.load", () => {
+  function restoreStyleAndMarkers() {
     mapReady = true;
     localizeStyleToJapanese();
     ensureMapLayers();
     if (selectedItemId && itemById[selectedItemId]) {
       openPopupForItem(itemById[selectedItemId]);
     }
-  });
+  }
+
+  map.on("style.load", restoreStyleAndMarkers);
   map.on("load", () => {
-    mapReady = true;
-    ensureMapLayers();
+    restoreStyleAndMarkers();
     map.resize();
+  });
+  map.on("idle", () => {
+    if (!map.getSource(SOURCE_ID)) {
+      restoreStyleAndMarkers();
+    }
   });
 
   bindMapEvents();
@@ -1304,7 +1293,8 @@ if (hasMapLibre) {
       currentStyleKey = sk;
       document.querySelectorAll(".style-btn").forEach(b => b.classList.toggle("active", b.dataset.style === sk));
       if (currentPopup) { currentPopup.remove(); currentPopup = null; }
-      map.setStyle(MAP_STYLES[sk]);
+      mapReady = false;
+      map.setStyle(MAP_STYLES[sk], { diff: false });
     });
   });
 } else {
